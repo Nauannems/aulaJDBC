@@ -14,7 +14,7 @@ public class DB {
     public static Connection getConnetion(){ // o connection so pode se conectado pelo sql, pq se conecta por outro da erro
         if(conn == null){
             try{
-               Properties props = loardProperties();
+               Properties props = loardProperties(); // abre a variavel
 
                String url = props.getProperty("dburl");
 
@@ -27,6 +27,17 @@ public class DB {
         return conn; // o tipo de classe que retorna
     }
 
+    public static void closeConnection(){ // fecha coneçao
+        if(conn != null){
+            try {
+                conn.close(); //prescisa ser tratado as exercoes
+            }catch (SQLException e){
+                throw new DbException(e.getMessage());
+            }
+
+        }
+
+    }
 
 
     public static Properties loardProperties(){
@@ -40,7 +51,5 @@ public class DB {
         }catch (IOException e){
             throw new DbException(e.getMessage());
         }
-
-
     }
 }
