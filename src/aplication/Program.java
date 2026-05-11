@@ -3,14 +3,32 @@ package aplication;
 import org.example.db.DB;
 
 import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 
 public class Program {
     public static void main(String[] args){
 
-        Connection conn = DB.getConnetion();
+        Connection conn = null;
+        Statement st = null;
+        ResultSet rs =  null;
 
-        System.out.println("Conexão realizada com sucesso!");
-        System.out.println(DB.getConnetion());
-        DB.closeConnection();
+        try{
+            conn = DB.getConnetion(); // chama para fazer a conexao e armazena o objeto
+            st = conn.createStatement(); // conn e um metodo que esta dentro do conection e vai pega e prepara para uma consulta no banco de dados //  crate criou a conexao/criou a estrada
+            rs = st.executeQuery("select * from department"); // ele armazena o resultado da consulta/ vai exercuta a consulta e da o resultado
+
+            while (rs.next()){ // ele vai pecorre o resultado
+                System.out.println(rs.getInt("id") + "-" + rs.getString("Name"));
+
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+
+        }
+
+
     }
 }
