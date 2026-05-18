@@ -1,11 +1,11 @@
 package aplication;
 
+import com.mysql.cj.x.protobuf.MysqlxPrepare;
 import org.example.db.DB;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 
 public class Program {
     public static void main(String[] args){
@@ -28,8 +28,34 @@ public class Program {
         finally {
            DB.closeStatement(st); // facha a conexao
            DB.closeResultSet(rs);
-           DB.closeConnection();
+           //DB.closeConnection();
         }
+
+        System.out.println("---------------------------------------------------------------");
+
+        PreparedStatement ps = null;
+
+        SimpleDateFormat niversario = new SimpleDateFormat("dd/MM/yyyy");
+
+        try {
+                ps = conn.prepareStatement("INSERT INTO seller " + "(Name, Email, BirthDate, BaseSalary, DepartmentId)" + "VALUES" + "(?, ?, ?, ?, ?)");
+
+                ps.setString(1,"Ana");
+                ps.setString(2,"seila@gmail.com");
+                ps.setDate(3,new java.sql.Date(niversario.parse("30/07/2009" ).getTime()));
+                ps.setDouble(4, 2000.0);
+                ps.setInt(5, 4);
+
+                int linhasAfetadas = ps.executeUpdate();
+            System.out.println("Finalizada!");
+                ps.executeUpdate();
+
+            } catch(SQLException | ParseException e) {
+            e.printStackTrace();
+        }finally {
+            DB.closeStatement(st);
+            }
+
 
 
     }
